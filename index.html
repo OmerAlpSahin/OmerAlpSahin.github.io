@@ -141,6 +141,12 @@
   dl.qa dd li::marker { color: var(--muted); }
   @media (max-width: 600px) { dl.qa > div { grid-template-columns: 1fr; gap: 4px; } }
 
+  details.more { margin-top: 18px; }
+  details.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--accent); padding: 6px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after { content: "+"; font-size: 1.05rem; line-height: 1; }
+  details.more[open] > summary::after { content: "2"; }
+  details.more > summary:hover { border-color: var(--accent); }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill { font-size: 0.82rem; padding: 2px 10px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
 
@@ -293,6 +299,7 @@
           <div class="loop">Thumbs up/down and the engineers' edits went back into the prompts.</div>
         </div>
 
+        <details class="more"><summary>How I built it</summary>
         <dl class="qa">
           <div><dt>Problem</dt><dd>After every durability test an engineer wrote a report by hand. They opened the Jira ticket and all its linked tickets, picked 20–30 photos out of hundreds, and wrote the story of the test. That took two to three hours per report.</dd></div>
           <div><dt>What I built</dt><dd>
@@ -318,6 +325,7 @@
           <div><dt>Next time</dt><dd>Ask about deployment and IT constraints in the very first meeting, before writing any code.</dd></div>
         </dl>
         <p class="note">Code and data belong to the client, so this describes how the tool works without showing either.</p>
+        </details>
       </article>
 
       <article class="project">
@@ -329,14 +337,15 @@
           <span><b>15</b> component types</span>
           <span>Used <b>daily</b></span>
         </div>
+        <details class="more"><summary>How I built it</summary>
         <dl class="qa">
           <div><dt>Problem</dt><dd>For every test, engineers created a parent ticket and many child tickets for the sub-components by hand, then linked them all together. It took more than 15 minutes each time.</dd></div>
           <div><dt>What I built</dt><dd>I spotted the problem, pitched a fix to management and got it approved. The desktop app takes a few fields and creates and links every ticket automatically, across two vehicle generations and 15 component types. Each user signs in with their own Jira account, so tickets show who created them. Credentials sit in the operating system's secure store, and background workers keep the interface responsive.</dd></div>
           <div><dt>Tools</dt><dd><div class="pills"><span class="pill">Python</span><span class="pill">PySide6</span><span class="pill">Jira REST API</span><span class="pill">OS keyring</span><span class="pill">Async workers</span></div></dd></div>
-          <div><dt>What worked</dt><dd>Ticket creation fell to under 3 minutes, about 80% faster and up to 95% for the largest ticket types. BMW and Enforto engineers use it every day. No AI was needed. The ticket structure follows fixed rules, so plain automation is faster, cheaper and fully predictable.</dd></div>
+          <div><dt>What worked</dt><dd>Ticket creation fell to under 3 minutes, about 80% faster and up to 95% for the largest ticket types. BMW and Enforto engineers used it every day. No AI was needed. The ticket structure follows fixed rules, so plain automation is faster, cheaper and fully predictable.</dd></div>
           <div><dt>What I learned</dt><dd>I trained the users myself and wrote the documentation, including a step-by-step guide for first-time API setup. People still came back with the same questions. Sitting with someone for their first run worked better than any document.</dd></div>
           <div><dt>Next time</dt><dd>Plan short hands-on onboarding sessions from day one and keep the written guide as the reference.</dd></div>
-        </dl>
+        </dl></details>
       </article>
 
       <article class="project">
@@ -348,6 +357,7 @@
           <span><b>86</b> end-to-end checks</span>
           <span>Learns from <b>reviewer corrections</b></span>
         </div>
+        <details class="more"><summary>How I built it</summary>
         <dl class="qa">
           <div><dt>Problem</dt><dd>Technical documents hold values people need as clean fields, and answers about them are only useful with a source. Some documents are also too confidential to send to an outside service.</dd></div>
           <div><dt>What I built</dt><dd>
@@ -363,7 +373,7 @@
           <div><dt>What worked</dt><dd>A hand-labelled set of 19 queries in three groups made every change measurable. With the default keyword-style embeddings the system scored recall@5 0.77 and MRR 0.71 overall, but only 0.31 MRR on paraphrased questions against 1.00 on literal ones. That number made the case for a semantic embedding model.</dd></div>
           <div><dt>What I learned</dt><dd>The reranker was scoring results against the original question while search used an expanded one. The averages looked fine, and I only found it by checking single queries step by step. Fixing it changed which configuration performed best. Look at individual cases as well as averages.</dd></div>
           <div><dt>Next time</dt><dd>Write the labelled test set before the first prompt, so the baseline exists from day one.</dd></div>
-        </dl>
+        </dl></details>
         <div class="links" style="margin-top:18px"><a class="btn" href="https://github.com/OmerAlpSahin/docintel" target="_blank" rel="noopener">View on GitHub →</a></div>
       </article>
 
@@ -376,6 +386,7 @@
           <span>Fine-tuned <b>98%</b>, 95% on an unseen layout</span>
           <span><b>37 MB</b> adapter, 16 min training</span>
         </div>
+        <details class="more"><summary>How I built it</summary>
         <dl class="qa">
           <div><dt>Problem</dt><dd>Extract 8 fields from German tax assessment notices into one exact JSON format, including normalised tax numbers. The documents are synthetic, generated for the experiment.</dd></div>
           <div><dt>What I built</dt><dd>Three setups tested on the same 60 cases, 20 of them in a layout never seen in training. First the base model alone, then the base model with the format spelled out in the prompt, then a QLoRA fine-tune. The fine-tune trained 18.5M of 1.56B parameters (1.2%) on 300 examples, on a 6 GB laptop GPU.</dd></div>
@@ -395,7 +406,7 @@
           </dd></div>
           <div><dt>What I learned</dt><dd>The detailed prompt already reached 89% field accuracy. It failed on the strict details, such as tax number formatting at 60%, and fine-tuning fixed exactly that. Most tasks start with good instructions and good sources. Fine-tuning earns its cost when a fixed format has to be right at volume.</dd></div>
           <div><dt>Next time</dt><dd>Repeat it on real documents. Synthetic data is cleaner than what arrives in practice.</dd></div>
-        </dl>
+        </dl></details>
       </article>
     </section>
 
@@ -408,20 +419,32 @@
           <p>Monthly reports from thousands of measurement files across 30+ long-running test units, with no manual steps. The test specs named the wrong signals, so I clarified each one with the component's test manager. Daily monitoring of 20+ devices uses PCA to flag when behaviour drifts.</p>
         </div>
         <div class="mini">
+          <h4>Casefile: multi-agent orchestration with guardrails</h4>
+          <div class="meta">Personal · 2026 · open source</div>
+          <p>A clerk agent fills a requirements form, an investigator with tools checks a made-up portfolio skill by skill, a reviewer decides and a person approves the final call. Plain code routes every step under a step limit and a budget, and a SQLite snapshot after each step lets a run resume or replay.</p>
+          <a class="mini-link" href="https://github.com/OmerAlpSahin/casefile" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="mini">
+          <h4>PCB defect detection on 17K × 17K scans</h4>
+          <div class="meta">Enforto · internal tool</div>
+          <p>I fine-tuned a pretrained RT-DETRv2 model in PyTorch on board scans I labelled in CVAT, to box burnt, broken and cracked components. Scans are cut into overlapping tiles so a part on a tile edge always appears whole once. RT-DETR won over YOLO on licensing, and it ran in Docker on an Azure VM, retrained as new labels came in.</p>
+        </div>
+        <div class="mini">
           <h4>football-etl</h4>
           <div class="meta">Personal · 2026 · open source</div>
           <p>An incremental pipeline from a rate-limited API into PostgreSQL, with an ML feature layer that cannot leak future results. Tests prove that changing later results never changes earlier features. 58 tests, CI, Docker and 19 automated data-quality checks.</p>
           <a class="mini-link" href="https://github.com/OmerAlpSahin/football-etl" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
         <div class="mini">
+          <h4>Racing line lab</h4>
+          <div class="meta">Personal · 2026 · open source</div>
+          <p>A vehicle dynamics simulator with Pacejka tyres, a nonlinear bicycle model and aerodynamics. It solves the speed profile around a track and optimises the racing line from a minimum-curvature start with L-BFGS-B, typically gaining 0.3–1.0 s per lap. The browser view paints the line by speed, with telemetry.</p>
+          <a class="mini-link" href="https://github.com/OmerAlpSahin/racing-line-lab" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="mini">
           <h4>Automatic sensor detection in X-ray video</h4>
           <div class="meta">M.Sc. thesis · TU Munich · 2024</div>
           <p>Detection and segmentation of sensors in clinical videofluoroscopy sequences with YOLOv8 and U-Net, supervised by Prof. Daniel Rückert. 90% accuracy and 75% lower measurement error, validated with patient-stratified cross-validation.</p>
-        </div>
-        <div class="mini">
-          <h4>Two-stage revenue forecasting</h4>
-          <div class="meta">Case study · 2025</div>
-          <p>One-year revenue prediction from users' first 15 days, on about 7M events from 2.2M users where 94% never pay. A classifier plus a regressor, with cohort recalibration that cut cohort-level error by about 90%.</p>
         </div>
       </div>
     </section>
@@ -430,7 +453,7 @@
       <div class="label">How I build with AI day to day</div>
       <div class="daily">
         <ul>
-          <li>I code with Claude Code and GitHub Copilot, and use ChatGPT and Claude for research and writing.</li>
+          <li>I code with Claude Code, including subagents, and GitHub Copilot, and use ChatGPT and Claude for research and writing.</li>
           <li>I build my own Claude Code Skills around repeated tasks. Each one has written rules, a reusable workflow and a script that checks the result automatically.</li>
           <li>When something goes wrong, the lesson goes into the rules so the assistant does not repeat it.</li>
           <li>I brief an AI assistant the way I would brief a new colleague. A clear goal, a narrow job, the right sources, and a check before anything goes out.</li>
@@ -468,9 +491,9 @@
     <section>
       <div class="label">Skills</div>
       <div class="skills">
-        <div class="skill-row"><span>AI and LLMs</span><div class="pills"><span class="pill">Agentic workflows</span><span class="pill">Tool calling</span><span class="pill">Prompt engineering</span><span class="pill">RAG</span><span class="pill">Hybrid search</span><span class="pill">LLM evaluation</span><span class="pill">LangChain</span><span class="pill">MCP</span><span class="pill">QLoRA / PEFT</span></div></div>
+        <div class="skill-row"><span>AI and LLMs</span><div class="pills"><span class="pill">Agentic workflows</span><span class="pill">Tool calling</span><span class="pill">Prompt engineering</span><span class="pill">RAG</span><span class="pill">Hybrid search</span><span class="pill">LLM evaluation</span><span class="pill">LangChain</span><span class="pill">MCP</span><span class="pill">Subagents</span><span class="pill">OpenAI API</span><span class="pill">QLoRA / PEFT</span></div></div>
         <div class="skill-row"><span>Machine learning</span><div class="pills"><span class="pill">PyTorch</span><span class="pill">scikit-learn</span><span class="pill">LightGBM</span><span class="pill">Hugging Face Transformers</span><span class="pill">RT-DETR</span><span class="pill">YOLOv8</span><span class="pill">OpenCV</span><span class="pill">MLflow</span></div></div>
-        <div class="skill-row"><span>Data and backend</span><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">pandas</span><span class="pill">PySpark</span><span class="pill">PostgreSQL</span><span class="pill">FastAPI</span><span class="pill">REST APIs</span><span class="pill">OAuth</span></div></div>
+        <div class="skill-row"><span>Data and backend</span><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">pandas</span><span class="pill">PySpark</span><span class="pill">PostgreSQL</span><span class="pill">pgvector</span><span class="pill">FastAPI</span><span class="pill">REST APIs</span><span class="pill">OAuth</span><span class="pill">TypeScript</span><span class="pill">React</span></div></div>
         <div class="skill-row"><span>Delivery</span><div class="pills"><span class="pill">Azure</span><span class="pill">Docker</span><span class="pill">GitHub Actions</span><span class="pill">CI/CD</span><span class="pill">Automated testing</span><span class="pill">Power Automate</span><span class="pill">Linux</span></div></div>
         <div class="skill-row"><span>Languages</span><div class="pills"><span class="pill">English (fluent)</span><span class="pill">German (B1/B2, actively progressing)</span><span class="pill">Turkish (native)</span></div></div>
       </div>
